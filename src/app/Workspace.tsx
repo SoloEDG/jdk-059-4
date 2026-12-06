@@ -5,9 +5,11 @@ import { MediaPanel } from '../features/media';
 import { TimelinePanel } from '../features/timeline';
 import { Stage,VenuePanel } from '../features/venue';
 import { useShow } from './useShow';
+import { RehearsalWorkspace, useRehearsal } from '../features/rehearsal';
 
 export function Workspace() {
   const show=useShow();
+  const rehearsal=useRehearsal();
   const {clock}=show;
   return <main className="workspace">
     <header className="masthead">
@@ -33,6 +35,7 @@ export function Workspace() {
         <VenuePanel view={show.view} shownLight={show.ambient} setView={show.setView}/>
       </div>
     </div>
-    <p className="status" role="status">{show.message}</p>
+    <RehearsalWorkspace rehearsal={rehearsal}/>
+    <p className="status" role="status">{rehearsal.message || show.message}</p>
   </main>;
 }

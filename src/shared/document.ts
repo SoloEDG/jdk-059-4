@@ -10,7 +10,14 @@ export type Surface = {
   movableBlock?: boolean;
 };
 export type Rect = { u: number; v: number; width: number; height: number };
-export type Region = Rect & { id: string; surfaceId: string; name: string; intensity: number };
+export type Region = Rect & {
+  id: string;
+  surfaceId: string;
+  name: string;
+  intensity: number;
+  /** Key motif: no rehearsal marks may be placed here. */
+  critical?: boolean;
+};
 export type Artwork = {
   id: string;
   name: string;
